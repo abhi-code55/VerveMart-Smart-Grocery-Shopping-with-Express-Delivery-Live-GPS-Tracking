@@ -1,0 +1,6 @@
+{
+  "name": "VerveMart — Express Grocery & Live GPS Delivery",
+  "description": "Full-stack multi-store grocery shopping and express delivery platform with live GPS tracking, customer storefront, delivery partner app, store owner operations, and admin monitoring.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,278 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 24 },
+        "role": { "type": "string", "enum": ["customer", "store_owner", "delivery_partner", "admin"] },
+        "photoUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Customer delivery address with GPS coordinates and serviceability metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "houseNumber": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "apartment": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "building": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "street": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "locality": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "postalCode": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "landmark": { "type": "string", "minLength": 0, "maxLength": 140 },
+        "instructions": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "type": { "type": "string", "enum": ["Home", "Office", "Other"] },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "phone", "houseNumber", "street", "locality", "city", "state", "postalCode", "country", "type", "lat", "lng", "isDefault", "createdAt", "updatedAt"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "Multi-store grocery marketplace partner store.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "serviceRadiusKm": { "type": "number" },
+        "operatingHours": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "isOpen": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "deliveryTimeBaseMin": { "type": "number" },
+        "baseDeliveryFee": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerUid", "description", "address", "city", "lat", "lng", "serviceRadiusKm", "operatingHours", "isOpen", "rating", "deliveryTimeBaseMin", "baseDeliveryFee", "freeDeliveryThreshold", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Grocery product category managed by administrators.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "group": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "sortOrder": { "type": "number" },
+        "imageUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "group", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Grocery SKU belonging to a store and category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subcategory": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeOwnerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "availableQty": { "type": "number" },
+        "reservedQty": { "type": "number" },
+        "soldQty": { "type": "number" },
+        "unit": { "type": "string", "enum": ["Gram", "Kilogram", "Millilitre", "Litre", "Piece", "Packet", "Box", "Bottle", "Bundle"] },
+        "weight": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "barcode": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "stockStatus": { "type": "string", "enum": ["in_stock", "low_stock", "out_of_stock"] },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "isOrganic": { "type": "boolean" },
+        "expiryDate": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "ingredients": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "nutritionInfo": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "imageUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "deliveryAvailable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "brand", "categoryId", "categoryName", "storeId", "storeOwnerId", "storeName", "price", "originalPrice", "availableQty", "unit", "weight", "sku", "stockStatus", "rating", "reviewCount", "isOrganic", "deliveryAvailable", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Grocery order with store fulfillment, payment status, and live GPS delivery tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "customerEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "storeId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeOwnerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "couponCode": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "deliveryFee": { "type": "number" },
+        "serviceFee": { "type": "number" },
+        "tax": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "GooglePay", "PhonePe", "Paytm", "Card", "NetBanking", "Wallet", "COD"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "failed", "refund_processing", "refunded"] },
+        "transactionId": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "paymentMode": { "type": "string", "enum": ["live", "demo"] },
+        "deliverySlot": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "substitutionPreference": { "type": "string", "enum": ["none", "store_selected", "customer_approval"] },
+        "status": { "type": "string", "enum": ["order_placed", "order_confirmed", "store_accepted", "preparing_order", "packing", "ready_for_pickup", "partner_assigned", "partner_arriving_store", "picked_up", "out_for_delivery", "arriving_soon", "delivered", "cancelled", "refund_processing", "refunded"] },
+        "deliveryOtp": { "type": "string", "minLength": 4, "maxLength": 8 },
+        "deliveryPartnerId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "deliveryPartnerName": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "trackingMode": { "type": "string", "enum": ["unavailable", "live_gps", "demo"] },
+        "estimatedMinutes": { "type": "number" },
+        "remainingDistanceKm": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerId", "customerName", "customerPhone", "storeId", "storeOwnerId", "storeName", "subtotal", "discount", "deliveryFee", "tax", "totalAmount", "paymentMethod", "paymentStatus", "deliverySlot", "substitutionPreference", "status", "deliveryOtp", "deliveryPartnerId", "trackingMode", "createdAt", "updatedAt"]
+    },
+    "DeliveryPartner": {
+      "title": "DeliveryPartner",
+      "description": "Delivery partner registration, verification, availability, and earnings profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "vehicleType": { "type": "string", "enum": ["Bike", "Scooter", "EV", "Cycle", "Van"] },
+        "vehicleNumber": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "licenseNumber": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "isOnline": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "completedDeliveries": { "type": "number" },
+        "totalEarnings": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "phone", "email", "vehicleType", "vehicleNumber", "licenseNumber", "verificationStatus", "isOnline", "rating", "completedDeliveries", "totalEarnings", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed"] },
+        "value": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "maxDiscount": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "discountType", "value", "minOrderAmount", "maxDiscount", "isActive", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer order support and issue resolution ticket.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "adminReply": { "type": "string", "minLength": 0, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "ServiceZone": {
+      "title": "ServiceZone",
+      "description": "Active delivery service zone and distance pricing rules.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "centerLat": { "type": "number" },
+        "centerLng": { "type": "number" },
+        "radiusKm": { "type": "number" },
+        "baseFee": { "type": "number" },
+        "perKmFee": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "city", "centerLat", "centerLng", "radiusKm", "baseFee", "perKmFee", "isActive", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profiles isolated to owner and admin."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/Address" },
+      "description": "Saved delivery addresses strictly isolated per user."
+    },
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Marketplace grocery stores."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Grocery categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Store grocery products and inventory."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer grocery orders and live delivery tracking state."
+    },
+    "/deliveryPartners/{partnerId}": {
+      "schema": { "$ref": "#/entities/DeliveryPartner" },
+      "description": "Delivery partner profiles and verification state."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional coupons and offers."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets."
+    },
+    "/serviceZones/{zoneId}": {
+      "schema": { "$ref": "#/entities/ServiceZone" },
+      "description": "Delivery service zones."
+    }
+  }
+}
